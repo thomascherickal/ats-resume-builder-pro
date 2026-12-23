@@ -1,25 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const { JSDOM } = require('jsdom');
+const harness = require('./ats-harness');
 
-const htmlPath = path.resolve(__dirname, '..', 'index.html');
-const html = fs.readFileSync(htmlPath, 'utf8');
 
-async function createApp(initialStorage = {}) {
-  const dom = new JSDOM(html, {
-    url: 'http://localhost/',
-    runScripts: 'dangerously',
-    beforeParse(win) {
-      win.confirm = () => true;
-      win.requestAnimationFrame = (cb) => setTimeout(cb, 0);
-      Object.entries(initialStorage).forEach(([k, v]) => win.localStorage.setItem(k, v));
-    }
-  });
-  await new Promise((r) => setTimeout(r, 140));
-  return dom;
-}
+const { createApp } = harness;
 
 test('Add Role button under Work Experience adds role cards across all forms', async () => {
   const dom = await createApp();
