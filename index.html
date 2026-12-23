@@ -256,6 +256,13 @@ select option{background:var(--bg-card);color:var(--text-primary)}
 .move-btn:hover{color:var(--text-primary);border-color:var(--accent-blue);background:rgba(0,200,255,.12)}
 @media(max-width:960px){.app-main{grid-template-columns:1fr}.preview-panel{position:static;height:auto;border-top:1px solid var(--border)}} @media(max-width:768px){.app-header{padding:24px 16px;}.brand-title{font-size:28px;}.brand-subtitle{font-size:16px;}.brand-icon{width:56px;height:56px;font-size:28px;}}
 </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script src="pwa-register.js" defer></script>
 </head>
 <body>
 <div class="app-wrapper">
