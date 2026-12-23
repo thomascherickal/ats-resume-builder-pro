@@ -40,7 +40,7 @@ Over **75% of resumes are rejected by ATS bots** before a human ever sees them �
 
 - 📱 **Responsive design** — works on desktop, tablet, and mobile
 
-- 🌐 **Works offline** — standalone version runs from a single HTML file
+- 🌐 **Works offline** — installable PWA that works offline once loaded
 
 ---
 
@@ -404,33 +404,53 @@ Every resume type tracks and renders:
 
  
 
-### Option A — Standalone (Easiest) ⚡
+### Open it ⚡
 
- 
-
-No server needed. Just open the file:
-
- 
+No build step and no server needed. Open `index.html` in any modern browser (it also installs as a PWA from a web server or GitHub Pages):
 
 ```bash
-
-# Download and open
-
-open standalone.html       # macOS
-
-start standalone.html      # Windows
-
-xdg-open standalone.html   # Linux
-
+open index.html       # macOS
+start index.html      # Windows
+xdg-open index.html   # Linux
 ```
 
- 
+> ✅ Works offline once installed. All scripts are plain classic `<script>` files, so `file://` works too.
 
-> ✅ Works offline, works from a USB drive, works anywhere.
+### Project layout
 
- 
+The app was one 1,200-line page. It is now split into small modules, none longer than 100 lines, loaded in order by `index.html`:
 
- 
+```mermaid
+flowchart LR
+  A[index.html<br/>markup and forms]:::m --> B[js/score<br/>4 scoring engines]:::s
+  A --> C[js/engine<br/>shared ATS checks]:::s
+  A --> D[js/resume<br/>resume HTML builders]:::r
+  A --> E[js/app<br/>form, storage, views]:::a
+  B --> C
+  E --> B
+  E --> D
+  classDef m fill:#1e293b,stroke:#38bdf8,color:#fff
+  classDef s fill:#14532d,stroke:#4ade80,color:#fff
+  classDef r fill:#4c1d95,stroke:#a78bfa,color:#fff
+  classDef a fill:#7c2d12,stroke:#fb923c,color:#fff
+```
+
+| Folder | What it holds |
+| --- | --- |
+| `js/engine/` | contact, verbs, metrics, skills, keywords, hygiene and JD-match checks, plus their data tables |
+| `js/score/` | the Internship, Fresher, Professional and Executive scoring engines and the shared report builder |
+| `js/resume/` | the four resume layouts and their HTML helpers |
+| `js/app/` | form field map, entry cards, local storage, JSON import/export, tabs, ATS panel, PDF export |
+| `tests/` | jsdom page tests, golden-output regression tests and engine tier tests |
+
+### Develop
+
+```bash
+npm ci
+npm test               # all tests
+npm run test:coverage  # fails below 100% statements, branches or functions
+npm run check:lines    # fails when a code file has more than 100 lines
+```
 
 ---
 
@@ -689,7 +709,7 @@ In the browser print dialog:
 
  
 
-1. **PDF fonts** — If Google Fonts CDN is unavailable (offline), PDF will fall back to system `Arial/Helvetica`. The standalone version includes a CDN font link.
+1. **PDF fonts** — If Google Fonts CDN is unavailable (offline), PDF will fall back to system `Arial/Helvetica`.
 
 2. **Popup blockers** — PDF export opens a new window. If your browser blocks popups, you'll need to allow them for the export to work.
 
@@ -697,7 +717,7 @@ In the browser print dialog:
 
 4. **Multi-page PDFs** — Very long resumes (4+ pages) may have awkward page breaks. Reduce content or adjust print scale to 90-95% if needed.
 
-5. **Multi-file version & CORS** — The multi-file `index.html` uses `fetch()` to load form HTML files, which requires an HTTP server. Opening `index.html` directly via `file://` will show a warning. Use `standalone.html` instead for local file access.
+5. **No server required** — the form markup lives in `index.html` and the scripts are classic files, so `index.html` also works straight from `file://`.
 
 6. **No data persistence** — There is no localStorage, IndexedDB, or server-side save. Use the PDF export to preserve your resume, or copy-paste your text to a safe location.
 

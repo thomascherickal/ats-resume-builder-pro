@@ -1,23 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const { JSDOM } = require('jsdom');
+const harness = require('./ats-harness');
 
-const html = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
 
-async function createApp() {
-  const dom = new JSDOM(html, {
-    url: 'http://localhost/',
-    runScripts: 'dangerously',
-    beforeParse(win) {
-      win.confirm = () => true;
-      win.requestAnimationFrame = (cb) => setTimeout(cb, 0);
-    }
-  });
-  await new Promise((r) => setTimeout(r, 140));
-  return dom;
-}
+const { createApp } = harness;
 
 test('Cards in any section can be moved up and down within that section', async () => {
   const dom = await createApp();
